@@ -1,0 +1,10 @@
+[project]
+name = "deadlockview"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "boon-deadlock>=0.20.0",
+    "zstandard>=0.26.0",
+]

@@ -1,0 +1,2 @@
+# DeadLockView
+Hello there, it's been a while. I have been unemployed for a while now and have been chudding my life playing a certain value moba 3d shooter game known as deadlock, and now I wanna build something with its assets and the [deadlock api](https://deadlock-api.com/). I will be using opencode to help out (I still read the code produced if you care), just being honest justtt incase if anything.
