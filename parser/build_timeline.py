@@ -306,6 +306,17 @@ def print_check(tl: dict) -> None:
     print("  kills by team:", team_kills)
 
 
+def write_timeline(demo: Path, out: Path | None = None, hz: int = 16) -> tuple[Path, dict]:
+    """Build the timeline for a demo and write it. Returns (path, timeline)."""
+    t0 = time.time()
+    tl = build_timeline(demo, hz=hz)
+    out = out or TIMELINE_DIR / f"{tl['header']['match_id'] or demo.stem}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(tl, separators=(",", ":"), ensure_ascii=False))
+    print(f"Wrote {out} ({out.stat().st_size / 1e6:.1f} MB) in {time.time() - t0:.1f}s")
+    return out, tl
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Build a viewer timeline JSON from a .dem replay.")
     ap.add_argument("demo", type=Path)
@@ -313,12 +324,7 @@ def main() -> int:
     ap.add_argument("--out", type=Path, help="output path (default data/timelines/{match_id}.json)")
     args = ap.parse_args()
 
-    t0 = time.time()
-    tl = build_timeline(args.demo, hz=args.hz)
-    out = args.out or TIMELINE_DIR / f"{tl['header']['match_id'] or args.demo.stem}.json"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(tl, separators=(",", ":"), ensure_ascii=False))
-    print(f"Wrote {out} ({out.stat().st_size / 1e6:.1f} MB) in {time.time() - t0:.1f}s")
+    _, tl = write_timeline(args.demo, args.out, args.hz)
     print_check(tl)
     return 0
 
