@@ -1,0 +1,233 @@
+:root {
+  --bg: #111318;
+  --panel: #1a1d24;
+  --line: #2a2e38;
+  --text: #e6e6e6;
+  --muted: #8b90a0;
+  --team2: #f2a93b; /* Hidden King (amber) */
+  --team3: #4f8cff; /* Archmother (sapphire) */
+  --touch: 44px;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.3 system-ui, sans-serif;
+  overscroll-behavior: none;
+}
+
+#app {
+  display: grid;
+  height: 100dvh;
+  grid-template:
+    "stage side" 1fr
+    "controls controls" auto / 1fr minmax(260px, 340px);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+#stage {
+  grid-area: stage;
+  position: relative;
+  min-height: 0;
+  touch-action: none;
+}
+
+#map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+#side {
+  grid-area: side;
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--panel);
+  border-left: 1px solid var(--line);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#match-info {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Scoreboard */
+.team {
+  border-top: 3px solid var(--c);
+}
+.team h3 {
+  margin: 4px 0;
+  font-size: 13px;
+  color: var(--c);
+  display: flex;
+  justify-content: space-between;
+}
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 8px;
+  align-items: center;
+  min-height: var(--touch);
+  padding: 4px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  user-select: none;
+}
+.row:hover {
+  background: #222631;
+}
+.row.selected {
+  background: #2b3140;
+  outline: 1px solid var(--c);
+}
+.row.dead {
+  opacity: 0.45;
+}
+.row .hero {
+  font-weight: 600;
+}
+.row .name {
+  color: var(--muted);
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.row .kda {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.hp {
+  grid-column: 1 / -1;
+  height: 4px;
+  background: #333;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.hp > div {
+  height: 100%;
+  background: var(--c);
+}
+
+/* Kill feed */
+#killfeed {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  max-width: min(60%, 320px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  pointer-events: none;
+}
+.kill {
+  background: #0d0f13cc;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 13px;
+}
+.kill .t {
+  color: var(--muted);
+  font-size: 11px;
+  margin-right: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Controls */
+#controls {
+  grid-area: controls;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+}
+button {
+  min-width: var(--touch);
+  min-height: var(--touch);
+  background: #262a35;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+}
+button.active {
+  background: #3a4153;
+  border-color: #59627a;
+}
+#clock {
+  min-width: 52px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+#scrubber {
+  flex: 1;
+  min-width: 80px;
+  height: var(--touch);
+  accent-color: #9aa4bd;
+}
+#speeds {
+  display: flex;
+  gap: 4px;
+}
+
+/* Portrait phones: map on top, panel below */
+@media (orientation: portrait) {
+  #app {
+    grid-template:
+      "stage" minmax(0, 1fr)
+      "controls" auto
+      "side" minmax(0, 38dvh) / 1fr;
+  }
+  #side {
+    border-left: none;
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* Narrow screens: scrubber gets its own full-width row */
+@media (max-width: 700px) {
+  #controls {
+    flex-wrap: wrap;
+    gap: 6px 8px;
+  }
+  #scrubber {
+    order: 10;
+    flex-basis: 100%;
+  }
+  #speeds {
+    margin-left: auto;
+  }
+  .kill {
+    font-size: 11px;
+    padding: 2px 6px;
+  }
+  .kill:nth-child(n + 4) {
+    display: none;
+  }
+}
